@@ -2,14 +2,45 @@
 name: maintain-user-docs
 description: >-
   Use when writing, editing, reviewing, or restructuring user-facing docs.
-  Provides doc type guidance, checklists, style defaults, markup cautions,
-  readability profiles, and contract extension guidance.
+  Creates and maintains documentation using local contracts, doc type guidance,
+  style defaults, markup cautions, and readability profiles.
 ---
 
 # Maintain User Docs
 
-Stateless reference only. Do not write files or store project facts. Project
-facts come from `.agents/docs-preset/` contracts registered in `MANIFEST.md`.
+Create, edit, review, move, split, and restructure user-facing documentation as
+requested. Project facts come from `.agents/docs-preset/` contracts registered
+in `MANIFEST.md`, not hidden memory. This skill can be used without contracts.
+
+## Workflow
+
+1. Follow the user request and local repository rules. Read the manifest and
+   relevant active contracts when present; read `AGENT-READINESS.md` if it
+   exists. Apply the most specific contract before a default contract, and
+   contracts before portable defaults.
+2. If contracts are missing, stale, or contradicted, use `scan-user-docs` when
+   available or ask how to proceed. Do not block a small requested edit just
+   because optional guidance is missing.
+3. For creation and editing, select the appropriate type below, use local
+   placement rules, preserve the source format, and make the requested changes.
+   For review alone, report findings; for an explicit fix or maintenance task,
+   make the changes. Propose uncertain restructuring before changing it.
+4. Verify claims, examples, links, and commands against accessible authoritative
+   sources. Identify any verification gaps. Never invent product facts. Do not
+   publish, contact external systems, or edit generated or locked outputs
+   without explicit authorization.
+5. Update the active structure contract when documentation is created, moved,
+   renamed, split, or a new surface or zone is confirmed. Preserve other
+   records. If contract facts contradict reality, correct unambiguous facts
+   relevant to the task, ask about ambiguity, and suggest a scan for broad drift.
+6. When asked to create or update an agent-readiness contract from an audit,
+   record substantive evidenced patterns and gaps, register the file in
+   `MANIFEST.md`, and keep the two lists current. Never recreate a deleted or
+   empty readiness contract merely because it is linked. Audit itself is read-only.
+
+Prefer the smallest correct change, direct instructions for procedures, numbered
+steps and fenced, language-tagged examples where the format supports them.
+Preserve local conventions for links, tabs, includes, frontmatter, and anchors.
 
 ## Doc Types
 
@@ -64,8 +95,8 @@ structure: context, answer, details, related material, source notes
 - Do not invent product facts.
 - Use Markdown-KV for preset contracts.
 
-`STYLE.md` should read like a compact local style guide. Put unresolved choices
-under `Questions For Maintainers`, not as `prompt:` fields on detected facts.
+`STYLE.md` should read like a compact local style guide. Keep unresolved
+maintainer choices in chat, not as placeholder fields in contracts.
 
 ## Readability Profiles
 

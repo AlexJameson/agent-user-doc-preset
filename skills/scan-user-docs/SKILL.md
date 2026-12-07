@@ -19,8 +19,10 @@ This skill creates or updates the required default contract set in
 It also creates or updates a root `AGENTS.md` section that lists all four
 contract paths inline for downstream agents.
 
-This keeps the scan usable even when the bundled documentation agent or
-`maintain-user-docs` skill is not installed.
+This keeps the scan usable when other skills are not installed.
+The optional `.agents/docs-preset/AGENT-READINESS.md` is produced only on an
+explicit request to record substantive readiness guidance. Do not create an
+empty file or recreate a deliberately removed one; the audit is read-only.
 
 `MANIFEST.md` is mandatory for every contract write/update. Create it from
 `templates/MANIFEST.md`. Use `templates/TOOLING.md`, `templates/STYLE.md`, and
@@ -100,6 +102,8 @@ local rules/agent files only as safety constraints.
   - `.agents/docs-preset/TOOLING.md`
   - `.agents/docs-preset/STYLE.md`
   - `.agents/docs-preset/STRUCTURE.md`
+- Add `.agents/docs-preset/AGENT-READINESS.md` as an optional path: read it if
+  present. A link does not require the file to exist.
 - Do not replace local agent rules unless they directly conflict with the contract paths above.
 
 ## Contract Rules
