@@ -1,19 +1,19 @@
 # Docs Preset Manifest
 
-schema: docs-preset.manifest.v1
-validated_at: unknown
+`schema`: docs-preset.manifest.v1
+`validated_at`: unknown
 
 ## Contract: Tooling
 
-path: TOOLING.md
-type: tooling
+`path`: TOOLING.md
+`type`: tooling
 
 ## Contract: Style
 
-path: STYLE.md
-type: style
+`path`: STYLE.md
+`type`: style
 
 ## Contract: Structure
 
-path: STRUCTURE.md
-type: structure
+`path`: STRUCTURE.md
+`type`: structure

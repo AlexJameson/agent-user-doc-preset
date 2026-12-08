@@ -2,8 +2,8 @@
 name: maintain-user-docs
 description: >-
   Use when writing, editing, reviewing, or restructuring user-facing docs.
-  Creates and maintains documentation using local contracts, doc type guidance,
-  style defaults, markup cautions, and readability profiles.
+  Creates and maintains documentation, and reviews content quality and agent
+  readiness using local contracts, writing guidance, and readability profiles.
 ---
 
 # Maintain User Docs
@@ -23,8 +23,10 @@ in `MANIFEST.md`, not hidden memory. This skill can be used without contracts.
    because optional guidance is missing.
 3. For creation and editing, select the appropriate type below, use local
    placement rules, preserve the source format, and make the requested changes.
-   For review alone, report findings; for an explicit fix or maintenance task,
-   make the changes. Propose uncertain restructuring before changing it.
+   For review alone, report findings and all six agent-readiness checks from
+   `references/agent-readiness.md`; do not run a contract-writing scan. For an
+   explicit fix or maintenance task, make the changes. Apply relevant readiness
+   checks while writing. Propose uncertain restructuring before changing it.
 4. Verify claims, examples, links, and commands against accessible authoritative
    sources. Identify any verification gaps. Never invent product facts. Do not
    publish, contact external systems, or edit generated or locked outputs
@@ -85,6 +87,8 @@ structure: context, answer, details, related material, source notes
 - Links: prerequisites, next steps, and related pages are connected.
 - Factual support: claims trace to supplied materials, docs, code, schemas, or user confirmation.
 - Team quality bar: apply criteria from `STYLE.md` when present.
+- Agent readiness: use `references/agent-readiness.md` and report all six
+  checks, including met, inapplicable, and unverified checks.
 
 ## Style Defaults
 
@@ -93,7 +97,8 @@ structure: context, answer, details, related material, source notes
 - Direct address in procedural docs when repo style allows it.
 - Preserve existing terminology, headings, links, frontmatter, includes, admonitions, anchors, diagrams, and code-block conventions.
 - Do not invent product facts.
-- Use Markdown-KV for preset contracts.
+- Write preset contracts as heading-based records with backticked field keys,
+  e.g. `` `source`: `docs/openapi.yaml` ``. Preserve existing extension records.
 
 `STYLE.md` should read like a compact local style guide. Keep unresolved
 maintainer choices in chat, not as placeholder fields in contracts.

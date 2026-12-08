@@ -1,17 +1,10 @@
----
-name: audit-agent-readiness
-description: >-
-  Audit user-facing documentation information architecture and content for
-  agent readiness. Use to identify discoverability and usability patterns,
-  evidence-backed gaps, and guidance for writing or improving docs.
----
-
-# Audit Agent Readiness
+# Agent-Readiness Review
 
 Assess whether agents can find and use information in user-facing docs. This
 is a read-only audit: do not modify docs, contracts, configuration, or generated
 files. Never require users to invent questions, provide evals, or explain a
-test process. No score, weights, rankings, or prioritized backlog.
+test process. Derive intent from the promise in a link, title, description, or
+heading. Do not rank findings by priority.
 
 ## Scope and evidence
 
@@ -37,13 +30,20 @@ can hold the information.
 
 ## Checks
 
-Run and report all six in order:
+For every documentation review or audit, assess and report all six in order,
+within the user's requested scope. For a narrow request, do not expand the
+requested work: report checks outside the scope as not applicable and explain
+why. For writing or editing, apply relevant checks without requiring a full
+review report.
 
 1. **Path to the canonical answer**: Follow actual links from relevant entry
    points. Can a reader reach canonical guidance or an authoritative artifact?
-   An unlinked filename in a script is not a descriptive navigation link.
+   Resolve the target and fragment, including entries in a curated index when
+   present. An unlinked filename in a script is not a descriptive navigation link.
 2. **Distinguishable destinations**: Check navigation labels, page titles, and
-   headings in context. Identify concrete ambiguity, not duplicate words alone.
+   headings and descriptions in context. Does the destination deliver what the
+   label promises? Compare sibling destinations. Count the effective title and
+   summary once, whether supplied by frontmatter or visible prose.
 3. **Meaning survives extraction**: Read sections with their own headings but
    without preceding prose. Identify actual missing subjects, referents,
    conditions, or units. Do not flag length or pronouns automatically.
@@ -52,7 +52,9 @@ Run and report all six in order:
    directly linked context and example responses. Concepts are not procedures.
 5. **Meaning survives plain-text reading**: Check whether meaning depends on
    color, icons, images, or visual layout of tabs and tables. Distinguish an
-   actual loss of meaning from unsupported assumptions about rendering.
+   actual loss of meaning from unsupported assumptions about rendering. Name the
+   representation; check tab-to-code and header-to-value pairs, fence boundaries,
+   and language labels where relevant.
 6. **Examples agree with their source**: Compare selected examples and prose
    to an identified authoritative source for field names, types, units,
    defaults, and limits where applicable. Cite both sides of any mismatch;
@@ -65,23 +67,41 @@ style or tooling contract, not duplicated in readiness guidance.
 
 ## Report
 
-Show all six checks, even when passed or inapplicable. For each provide:
+Include an Agent Readiness section with all six checks, even when passed or
+inapplicable, alongside ordinary documentation-review findings. For each provide:
 
 - **Met**, **Gap observed**, **Not applicable**, or **Unverified**.
 - Scope and evidence: paths and sections or line references, concrete observed
   examples, and any limits. Mixed results must include both positive and negative
   examples. Use counts only with a meaningful inspected denominator.
-- For a gap, describe the specific information architecture or content change
-  that would address it. Do not add a page unless the evidence supports it.
+- For a gap, state what promise was missed, the smallest edit that closes it,
+  and how to verify the result. Do not add a page unless the evidence supports it.
 
 Distinguish observations from inference; do not claim findings about unsampled
 content. Do not imply static checks measure actual agent task success.
 
-End with two proposed lists for `.agents/docs-preset/AGENT-READINESS.md`:
-**Patterns to preserve** and **Observed gaps**, each containing actionable,
-repo-specific items with evidence. Omit unsupported or empty items. Keep this
-proposal in chat. If the user asks to record it, use `maintain-user-docs` or
-otherwise request an explicit maintenance task; do not write during the audit.
+For the same stated intent, distinguish **relevance** (right destination or
+operation), **completeness** (enough information for the entire promised
+result), and **correctness** (agreement with an identified authority). For
+example, a guide promising all records can name the right endpoint, show only a
+filtered page, and use an undocumented parameter. These are three judgments
+about the evidence, not three extra points.
+
+For a baseline, identify repeatable observations per factor (named page,
+section or link, representation, and pass condition). Report passed / verified
+and counts of unverified and inapplicable observations separately. Give each
+applicable factor equal weight: average its pass percentage with those of the
+other verified factors. If an applicable factor has no verified observations,
+label the result partial; with no verified factors, give no score. Compare only
+like samples. The percentage describes this sample, not the whole repository.
+
+For a broader audit, propose Markdown-KV records under **Patterns to preserve**
+and **Observed gaps** for `.agents/docs-preset/AGENT-READINESS.md`. Give each
+item a heading, an `evidence` and `verify` field, and a `fix` for a gap. Use
+backticked keys as in `` `verify`: Follow the link to the schema. `` Record
+intent judgments, scope, date, and per-factor counts for a baseline. Keep this
+proposal in chat. If the user asks to record it, perform a separate explicit
+maintenance task; do not write during the audit.
 
 The optional readiness contract complements the manifest, tooling, style, and
 structure contracts. It is not created by a routine scan and must not be

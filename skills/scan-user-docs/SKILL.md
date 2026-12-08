@@ -38,14 +38,14 @@ splits, and cheap file-pattern counts to choose a scan mode.
 ## Workflow
 
 1. Build a cheap fingerprint from top-level layout, obvious docs/config files, and cheap file-pattern counts.
-2. Check `llms.txt` and `llms-full.txt` early when present. Treat them as high-value hints about repo structure, docs surfaces, and local guidance, but verify important claims against the repo before writing contracts.
+2. Note the presence and size of discovery indexes such as `llms.txt` and `llms-full.txt` without loading them. Read a relevant excerpt only within the selected budget; verify important claims against local sources.
 3. Classify the repo type and choose a scan mode.
 4. Detect cheap, high-confidence facts within that scan mode.
 5. Classify each fact as `detected`, `inferred`, `user`, or `unknown` when that distinction helps downstream work.
 6. If `MANIFEST.md` exists, use active entries to discover contract files.
 7. If `MANIFEST.md` is missing, prepare the required default four-file set.
-8. If `AGENTS.md` exists, prepare a minimal patch to its documentation-contract section only.
-9. If `AGENTS.md` is missing, prepare it from the template.
+8. Use the existing root agent guide with its actual filename, including `agents.md`. If multiple case variants exist, ask which to patch; never create a competing file.
+9. Patch only its `Documentation Contracts` section. If no root agent guide exists, prepare `AGENTS.md` from the template.
 10. Summarize findings in one compact message and list all files to write.
 11. Write only after confirmation unless the user explicitly asked to write defaults.
 12. After the write finishes, ask up to three maintainer questions in chat if the answers would materially improve future docs work. Do not write unanswered maintainer questions into contract files.
@@ -67,11 +67,17 @@ Choose one scan mode:
 
 - `normal`: Use for small or medium repos with a few obvious docs roots. Reading dozens of files is acceptable when they are likely to change the contract.
 - `bounded`: Use for structured repos with many docs files or several major subtrees. Sample representative files by subtree instead of reading broadly.
-- `control-plane-only`: Use for very large docs repos, translated repos, or generated/source split repos. Read root control docs, build/config files, language roots, nav markers, and a few representative subtree markers only.
+- `control-plane-only`: Use when scale or duplication makes page sampling across the repo impractical. Read root guidance, build/config files, and representative navigation markers only. A small project with one generated output directory can still use `normal`.
 
 Escalate from `normal` to `bounded` or `control-plane-only` when cheap signals show that a full content scan would be wasteful. Signals include many docs-like files, multiple language roots, generated bundles, translation trees, many top-level docs roots, or obvious enterprise structure.
 
 For large repos, write a partial contract on purpose. Capture edit boundaries, canonical surfaces, generated outputs, placement rules, and dominant structure. Do not attempt page inventory or exhaustive sampling.
+
+**Large-repo first pass:** use directory names and aggregate file counts rather than dumping a file list. Before reading content, tell the user the mode, scope, and budget. Default to at most **8 sampled files and 2,000 characters per file** across excerpts; honor a smaller user budget. This is a sampling limit, not a token estimate. Read the applicable rules first. If you cannot establish an edit boundary within budget, leave it unknown rather than guessing or writing across it.
+
+Start with root guidance, build/navigation config, and one representative subtree marker. Distinguish the editable source, translations, generated references, and the representation agents should read; do not sample copies as independent evidence. No recursive content search, include-tree expansion, or build on this pass. Stop when boundaries are known or the budget is spent, whichever comes first.
+
+**Close the pass in chat:** name the files or roots inspected, what was skipped, and which conclusions are partial. Suggest one specific next iteration (for example, one service's navigation → one operation → its reference) and what it would establish. Wait for the user to request it. A scan describes repo structure; it does not produce a corpus-wide readiness score.
 
 ## Detect
 
@@ -95,7 +101,7 @@ local rules/agent files only as safety constraints.
 - `AGENTS.md` is an activation aid, not a contract. Keep contract facts in `.agents/docs-preset/`.
 - Preserve unrelated `AGENTS.md` content.
 - If `AGENTS.md` exists, update only one dedicated section named `Documentation Contracts`.
-- If `AGENTS.md` is missing, create it from `templates/AGENTS.md`.
+- Use `templates/AGENTS.md` for a new guide only when no case variant exists.
 - Keep the section pointer-only. Do not copy repo-specific tooling, style, structure, or review content into `AGENTS.md`.
 - The section must list these exact paths inline:
   - `.agents/docs-preset/MANIFEST.md`
@@ -104,11 +110,11 @@ local rules/agent files only as safety constraints.
   - `.agents/docs-preset/STRUCTURE.md`
 - Add `.agents/docs-preset/AGENT-READINESS.md` as an optional path: read it if
   present. A link does not require the file to exist.
-- Do not replace local agent rules unless they directly conflict with the contract paths above.
+- If existing local rules conflict with the proposed contract pointers, report the conflict rather than overwriting the rules.
 
 ## Contract Rules
 
-- Contracts are Markdown-KV documents: headings are records, `key: value` lines are fields.
+- Contracts use Markdown headings for records and one field per line, e.g. `` `repository`: `README.md` — contributor guide. `` Backtick the key only; put the colon outside. Accept legacy bare keys when reading, without duplicating fields.
 - Do not use YAML frontmatter.
 - Keep fields lean. Do not add template-only metadata that does not affect edits, review, placement, or verification.
 - Put generic review heuristics in `maintain-user-docs`, not in generated repo contracts.
@@ -119,7 +125,7 @@ local rules/agent files only as safety constraints.
 - `MANIFEST.md` lists contract files only; never put style, tooling, or structure rules in it.
 
 Validation message must explicitly list the four required default files and
-`AGENTS.md` when it will be created or updated:
+the root guide by its actual filename when it will be created or updated:
 
 ```md
 I will write these contracts:
