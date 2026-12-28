@@ -1,6 +1,6 @@
 # Preset evaluation cases
 
-Preset 0.3.0 · Assessment method `content-8.v2`
+Preset 0.2.0 · Assessment method `content-8.v2`
 
 Use these as small acceptance cases for changes to the preset. They are for preset maintainers; users do not need to design or run evals to audit their docs.
 

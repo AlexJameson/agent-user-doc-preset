@@ -5,7 +5,7 @@
 `date`: 2026-12-29
 `method`: content-8.v2
 `schema`: docs-preset.agent-readiness.v1
-`revision`: Working tree based on `4a5c8a9` with the 0.3.0 documentation and skills.
+`revision`: Assessed at `f7f0ffe` during development of preset 0.2.0.
 `scope`: Normal review of the English README installation, first-use and scan instructions. Checked Markdown source, linearized table rows, local links, skill files, templates, requirements and changelog. Excludes this report and runtime agent behavior.
 
 ## Results

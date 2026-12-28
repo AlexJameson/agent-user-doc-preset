@@ -1,6 +1,6 @@
 # Documentation preset requirements
 
-Preset 0.3.0 · Assessment method `content-8.v2`
+Preset 0.2.0 · Assessment method `content-8.v2`
 
 The preset supports docs-as-code maintainers through two independently installable Agent Skills. Project facts live in editable local contracts, not in agent memory or product-specific configuration.
 

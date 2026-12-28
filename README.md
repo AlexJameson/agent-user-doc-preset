@@ -1,6 +1,6 @@
 # Agent User Doc Preset
 
-**Preset 0.3.0** · **Readiness method `content-8.v2`** · [Changes](CHANGELOG.md)
+**Preset 0.2.0** · **Readiness method `content-8.v2`** · [Changes](CHANGELOG.md)
 
 Two portable [Agent Skills](https://agentskills.io/) help an agent work in an existing documentation repository. **Scan** to establish where to read, where to edit, and which local conventions to follow. **Maintain** to write, restructure, or review user-facing docs using those conventions.
 

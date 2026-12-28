@@ -5,7 +5,7 @@ description: >-
   Creates and maintains documentation, and reviews content quality and agent
   readiness using local contracts, writing guidance, and readability profiles.
 metadata:
-  version: "0.3.0"
+  version: "0.2.0"
 ---
 
 # Maintain User Docs
