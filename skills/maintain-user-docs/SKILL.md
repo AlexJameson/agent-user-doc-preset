@@ -4,6 +4,8 @@ description: >-
   Use when writing, editing, reviewing, or restructuring user-facing docs.
   Creates and maintains documentation, and reviews content quality and agent
   readiness using local contracts, writing guidance, and readability profiles.
+metadata:
+  version: "0.2.0"
 ---
 
 # Maintain User Docs
@@ -15,15 +17,16 @@ in `MANIFEST.md`, not hidden memory. This skill can be used without contracts.
 ## Workflow
 
 1. Follow the user request and local repository rules. Read the manifest and
-   relevant active contracts when present; read `AGENT-READINESS.md` if it
-   exists. Apply the most specific contract before a default contract, and
+   relevant active contracts, including the standard `AGENT-READINESS.md`.
+   Apply the most specific contract before a default contract, and
    contracts before portable defaults.
 2. If contracts are missing, stale, or contradicted, use `scan-user-docs` when
    available or ask how to proceed. Do not block a small requested edit just
-   because optional guidance is missing.
+   because an older installation lacks a contract. For review alone, report
+   missing guidance and continue without writing.
 3. For creation and editing, select the appropriate type below, use local
    placement rules, preserve the source format, and make the requested changes.
-   For review alone, report findings and all six agent-readiness checks from
+   For review alone, report findings and all eight agent-readiness dimensions from
    `references/agent-readiness.md`; do not run a contract-writing scan. For an
    explicit fix or maintenance task, make the changes. Apply relevant readiness
    checks while writing. Propose uncertain restructuring before changing it.
@@ -35,10 +38,10 @@ in `MANIFEST.md`, not hidden memory. This skill can be used without contracts.
    renamed, split, or a new surface or zone is confirmed. Preserve other
    records. If contract facts contradict reality, correct unambiguous facts
    relevant to the task, ask about ambiguity, and suggest a scan for broad drift.
-6. When asked to create or update an agent-readiness contract from an audit,
-   record substantive evidenced patterns and gaps, register the file in
-   `MANIFEST.md`, and keep the two lists current. Never recreate a deleted or
-   empty readiness contract merely because it is linked. Audit itself is read-only.
+6. Scans include the readiness assessment by default. For an explicit request
+   to save a standalone review, update `AGENT-READINESS.md`, register it in
+   `MANIFEST.md`, and refresh the findings and evaluation sample. Preserve project records
+   and separate samples that use different methods.
 
 Prefer the smallest correct change, direct instructions for procedures, numbered
 steps and fenced, language-tagged examples where the format supports them.
@@ -87,7 +90,7 @@ structure: context, answer, details, related material, source notes
 - Links: prerequisites, next steps, and related pages are connected.
 - Factual support: claims trace to supplied materials, docs, code, schemas, or user confirmation.
 - Team quality bar: apply criteria from `STYLE.md` when present.
-- Agent readiness: use `references/agent-readiness.md` and report all six
+- Agent readiness: use `references/agent-readiness.md` and report all eight
   checks, including met, inapplicable, and unverified checks.
 
 ## Style Defaults

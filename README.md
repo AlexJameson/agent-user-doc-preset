@@ -1,5 +1,7 @@
 # Agent User Doc Preset
 
+**Preset 0.2.0** · **Readiness method `content-8.v1`** · [Changes](CHANGELOG.md)
+
 Two portable [Agent Skills](https://agentskills.io/) help an agent work in an existing documentation repository. **Scan** to establish where to read, where to edit, and which local conventions to follow. **Maintain** to write, restructure, or review user-facing docs using those conventions.
 
 ## Install
@@ -16,12 +18,12 @@ No separate agent definition, slash commands, or release archive is needed. Eith
 |---|---|
 | Learn the repo's conventions | “Use `scan-user-docs` to identify our docs sources, edit boundaries, and placement rules. Show me what you would write.” |
 | Write or change docs | “Use `maintain-user-docs` to add a token-refresh example to the authentication guide. Verify it against the API schema.” |
-| Review without editing | “Review the getting-started guide. Show ordinary documentation findings and all six agent-readiness checks.” |
-| Save useful findings | “Record those patterns and gaps in the readiness contract and register it in the manifest.” |
+| Review without editing | “Review the getting-started guide. Show ordinary findings and all eight readiness dimensions.” |
+| Upgrade existing contracts | “Scan our docs and update the default contracts. Preserve local guidance.” |
 
 ### What a large-repo scan can tell you
 
-A scan discovers conventions; it does not grade the repository's content. The scan starts with directory names, counts, and configuration. It chooses `normal` for a small docs root, `bounded` for representative sampling, or `control-plane-only` when the layout alone is the appropriate first target.
+A scan discovers conventions and assesses the content it can verify. It starts with directory names, counts, and configuration. It chooses `normal` for a small docs root, `bounded` for representative sampling, or `control-plane-only` when the layout alone is the appropriate first target. Structural scans document coverage limits without a score.
 
 For example, a multilingual product might have an editable source tree, a translation tree, and a generated Markdown bundle intended for search. The useful first result is **which tree to use for which task**, not a list of every page in all three trees.
 
@@ -29,7 +31,7 @@ On a large first pass the agent states its scope and budget up front: by default
 
 ## What gets written
 
-The scan proposes four Markdown files under `.agents/docs-preset/`:
+The scan proposes five Markdown files under `.agents/docs-preset/`:
 
 | Contract | What belongs there |
 |---|---|
@@ -37,10 +39,13 @@ The scan proposes four Markdown files under `.agents/docs-preset/`:
 | `TOOLING.md` | Source formats, build and preview commands, generated outputs, and edit boundaries. |
 | `STYLE.md` | Local terms, audience, formatting conventions, and verification sources. |
 | `STRUCTURE.md` | Where different kinds of docs belong and what to update when moving them. |
+| `AGENT-READINESS.md` | Assessment metadata, results, findings, unverified claims and evaluation sample. |
 
 The scan patches only the `Documentation Contracts` section of the root agent guide, preserving its filename (including `agents.md`). If absent, it creates `AGENTS.md`. It lists the files before writing and waits for confirmation unless you already requested the default writes.
 
-`AGENT-READINESS.md` is an optional fifth contract. A review is read-only. Only an explicit maintenance request saves substantive findings under **Patterns to preserve** and **Observed gaps**. Leaving the optional pointer in the root guide does not create or restore the file.
+Every scan includes readiness. Updating an older installation adds the missing contract and manifest entry in the same write. Standalone reviews are read-only.
+
+The [report template](skills/scan-user-docs/templates/AGENT-READINESS.md) keeps successful checks and their evidence in the evaluation sample. Findings explain what failed and how to retest it. Put reusable editorial rules in `STYLE.md` and placement rules in `STRUCTURE.md`.
 
 Contracts use Markdown headings for records and a backticked key on each field line:
 
@@ -50,9 +55,9 @@ Contracts use Markdown headings for records and a backticked key on each field l
 `site`: `docs/index.md` — task entry point for API users.
 ```
 
-## What a review measures
+## What scans and reviews measure
 
-Alongside ordinary writing and factual findings, every review shows six checks: **path to the canonical answer; title, description, and label match; section meaning in isolation; recognizable procedural outcome; meaning in a named plain-text representation; and agreement with an authoritative source**.
+The eight dimensions are **discoverability, clarity and distinction, context independence, completeness, actionability, representation resilience, accuracy and consistency, and decision support**. Compare like samples within each language. A score describes the evidence collected for that sample.
 
 The reader's intent comes from a link or heading already in the docs. For example, a “List all sessions” guide can select the right endpoint (**relevant**), return only one filtered page (**incomplete**), and use a parameter absent from the schema (**correctness gap**). The reviewer cites what it inspected, suggests an edit, and explains how to retest it. Frontmatter counts for what it communicates or what a local rule requires, not simply for existing.
 

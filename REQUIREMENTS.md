@@ -1,5 +1,7 @@
 # Documentation preset requirements
 
+Preset 0.2.0 · Assessment method `content-8.v1`
+
 The preset supports docs-as-code maintainers through two independently installable Agent Skills. Project facts live in editable local contracts, not in agent memory or product-specific configuration.
 
 ## Scan: `scan-user-docs`
@@ -9,14 +11,14 @@ The preset supports docs-as-code maintainers through two independently installab
 - On a large first pass, announce the mode, scope, and budget. Default to no more than eight sampled files and 2,000 characters total per file; honor tighter limits. Avoid recursive content search, include expansion, and builds. Stop at the budget or once the needed boundaries are established.
 - Identify editable originals, translations, generated/locked material, and preferred reading surfaces separately. Infer edit permission only from evidence. Document a partial map instead of extrapolating service-level rules to the whole corpus.
 - Tell the user what was inspected, what was skipped, what is still unknown, and one bounded follow-up with its expected benefit. Do not start it automatically or score readiness from a structural scan.
-- Propose `MANIFEST.md`, `TOOLING.md`, `STYLE.md`, and `STRUCTURE.md` under `.agents/docs-preset/`. List actual write paths and obtain confirmation unless default writes were explicitly requested. Ask maintainer questions in chat only when the answers would improve the contracts.
+- Propose `MANIFEST.md`, `TOOLING.md`, `STYLE.md`, `STRUCTURE.md`, and `AGENT-READINESS.md` under `.agents/docs-preset/`. Include the assessment in every scan, preserving scope and evidence even when no score can be computed. List actual write paths and obtain confirmation unless default writes were explicitly requested.
 
 ## Contract format and activation
 
 - Markdown headings identify records. Each field occupies one line, e.g. `` `edit_safety`: generated ``; the colon is outside the backticks. Contract files have no YAML frontmatter. Skill definitions retain Agent Skills frontmatter.
-- The manifest contains contract entries, not writing rules. Preserve unknown fields, extensions, scoped contracts, and user-confirmed facts. Read legacy bare keys. Adapt templates to evidence; do not emit placeholder forms or empty optional contracts.
+- The manifest contains contract entries and preset version metadata. Preserve unknown fields, extensions, scoped contracts, and user-confirmed facts. Read legacy bare keys. Adapt templates to evidence; do not emit placeholder forms.
 - Patch only the root guide's `Documentation Contracts` section, preserving unrelated instructions and the actual filename. If case variants conflict, ask which to use. Create `AGENTS.md` only when there is no such file.
-- List all four default contract paths inline in the root guide and link the optional readiness file conditionally. A missing optional file is not a reason to run a scan.
+- List all five default paths inline in the root guide. On upgrade, add missing files and register each contract once.
 
 ## Maintain: `maintain-user-docs`
 
@@ -29,10 +31,10 @@ The preset supports docs-as-code maintainers through two independently installab
 ## Agent-readiness review
 
 - Limit assessment to documentation information architecture and content. Use a reader-visible promise as the intent; no user-generated evals, external scoring service, or live infrastructure audit is required.
-- Always display six factors: path to the answer; effective title/description and destination match; extraction without preceding prose; inputs, action and expected result; meaning preserved in a named text representation; and example agreement with an authoritative source.
+- Always display eight dimensions: discoverability, clarity and distinction, context independence, completeness, actionability, representation resilience, accuracy and consistency, and decision support. Both skills ship identical self-contained guidance.
 - For each, report **Met**, **Gap observed**, **Unverified**, or **Not applicable**, with scope and evidence. For gaps give the edit and verification step. Separate relevance, completeness, and correctness for the same intent; do not count these judgments again in a score.
 - For a repeatable baseline, report passed/verified per factor and the unverified/inapplicable counts. Average the pass percentages of applicable, verified factors with equal weights. Mark a baseline partial if an applicable factor has no verified observations. With no verified factors, omit the score.
-- On request, maintenance can record substantive results in `AGENT-READINESS.md` and register it in the manifest. Use heading-based Markdown-KV records under **Patterns to preserve** and **Observed gaps**, with evidence and retests. Preserve scope and counts for repeat comparisons. Routine scans and reviews never create blank or deliberately removed readiness contracts.
+- Scans write readiness with the other approved defaults. Use five Markdown-KV sections: **Assessment metadata**, **Results**, **Findings**, **Unverified claims**, and **Evaluation sample**. Include the revision, scope, representation, method and per-locale counts. Record failed IDs with fixes and retests; keep all IDs, pass conditions and supporting evidence in the sample. Compare only like samples. Standalone reviews require a separate request to persist results.
 
 ## Acceptance
 

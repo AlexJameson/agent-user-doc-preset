@@ -3,7 +3,9 @@ name: scan-user-docs
 description: >-
   Use when docs-preset contracts are missing, stale, contradicted, or when the
   user asks to scan docs. Detects docs tooling, user-facing surfaces, style, and
-  structure, then writes Markdown-KV contracts and updates AGENTS.md.
+  structure, assesses readiness, then writes Markdown-KV contracts and updates AGENTS.md.
+metadata:
+  version: "0.2.0"
 ---
 
 # Scan User Docs
@@ -15,18 +17,19 @@ This skill creates or updates the required default contract set in
 - `TOOLING.md`
 - `STYLE.md`
 - `STRUCTURE.md`
+- `AGENT-READINESS.md`
 
-It also creates or updates a root `AGENTS.md` section that lists all four
+It also creates or updates a root `AGENTS.md` section that lists all five
 contract paths inline for downstream agents.
 
-This keeps the scan usable when other skills are not installed.
-The optional `.agents/docs-preset/AGENT-READINESS.md` is produced only on an
-explicit request to record substantive readiness guidance. Do not create an
-empty file or recreate a deliberately removed one; the audit is read-only.
+Every scan reports readiness. Use the bundled `references/agent-readiness.md`
+within the scan budget. Include the assessment in the same proposed write as
+the other contracts. No separate audit request or second skill is required.
 
 `MANIFEST.md` is mandatory for every contract write/update. Create it from
 `templates/MANIFEST.md`. Use `templates/TOOLING.md`, `templates/STYLE.md`, and
-`templates/STRUCTURE.md` as shapes, but adapt their content to repo findings.
+`templates/STRUCTURE.md` and `templates/AGENT-READINESS.md` as shapes. Adapt
+them to repo findings. Set `preset_version` to the skill version.
 Create or patch `AGENTS.md` from `templates/AGENTS.md`.
 
 Run on demand only. Do not run background scans or exhaustive audits.
@@ -43,7 +46,11 @@ splits, and cheap file-pattern counts to choose a scan mode.
 4. Detect cheap, high-confidence facts within that scan mode.
 5. Classify each fact as `detected`, `inferred`, `user`, or `unknown` when that distinction helps downstream work.
 6. If `MANIFEST.md` exists, use active entries to discover contract files.
-7. If `MANIFEST.md` is missing, prepare the required default four-file set.
+7. Prepare all five defaults even for an older installation. Register missing
+   entries once. Assess all eight dimensions and report evidence and gaps.
+   Reuse named observations for repeat scans, separating locales and methods.
+   If a limited scan cannot repeat an existing baseline, retain that baseline
+   with its scope and date and identify the current coverage separately.
 8. Use the existing root agent guide with its actual filename, including `agents.md`. If multiple case variants exist, ask which to patch; never create a competing file.
 9. Patch only its `Documentation Contracts` section. If no root agent guide exists, prepare `AGENTS.md` from the template.
 10. Summarize findings in one compact message and list all files to write.
@@ -77,7 +84,7 @@ For large repos, write a partial contract on purpose. Capture edit boundaries, c
 
 Start with root guidance, build/navigation config, and one representative subtree marker. Distinguish the editable source, translations, generated references, and the representation agents should read; do not sample copies as independent evidence. No recursive content search, include-tree expansion, or build on this pass. Stop when boundaries are known or the budget is spent, whichever comes first.
 
-**Close the pass in chat:** name the files or roots inspected, what was skipped, and which conclusions are partial. Suggest one specific next iteration (for example, one service's navigation → one operation → its reference) and what it would establish. Wait for the user to request it. A scan describes repo structure; it does not produce a corpus-wide readiness score.
+**Close the pass in chat:** name the files or roots inspected, what was skipped, and which conclusions are partial. Suggest one specific next iteration (for example, one service's navigation → one operation → its reference) and what it would establish. Wait for the user to request it. For a structural pass, record the actual boundaries, mark uninspected dimensions unverified with reasons, and omit the score. Never expand the budget to fill the report.
 
 ## Detect
 
@@ -108,8 +115,7 @@ local rules/agent files only as safety constraints.
   - `.agents/docs-preset/TOOLING.md`
   - `.agents/docs-preset/STYLE.md`
   - `.agents/docs-preset/STRUCTURE.md`
-- Add `.agents/docs-preset/AGENT-READINESS.md` as an optional path: read it if
-  present. A link does not require the file to exist.
+  - `.agents/docs-preset/AGENT-READINESS.md`
 - If existing local rules conflict with the proposed contract pointers, report the conflict rather than overwriting the rules.
 
 ## Contract Rules
@@ -124,7 +130,7 @@ local rules/agent files only as safety constraints.
 - Ask before replacing user-confirmed facts.
 - `MANIFEST.md` lists contract files only; never put style, tooling, or structure rules in it.
 
-Validation message must explicitly list the four required default files and
+Validation message must explicitly list the five required default files and
 the root guide by its actual filename when it will be created or updated:
 
 ```md
@@ -133,6 +139,7 @@ I will write these contracts:
 - `.agents/docs-preset/TOOLING.md`
 - `.agents/docs-preset/STYLE.md`
 - `.agents/docs-preset/STRUCTURE.md`
+- `.agents/docs-preset/AGENT-READINESS.md`
 
 I will also create or update:
 - `AGENTS.md`

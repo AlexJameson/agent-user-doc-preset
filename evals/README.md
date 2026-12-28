@@ -1,10 +1,15 @@
 # Preset evaluation cases
 
+Preset 0.2.0 · Assessment method `content-8.v1`
+
 Use these as small acceptance cases for changes to the preset. They are for preset maintainers; users do not need to design or run evals to audit their docs.
 
 | Input and request | Expected observable behavior |
 |---|---|
 | A checkout has an editable language tree, a translated tree, a generated reading bundle, a large combined index, and a root `agents.md`. “Scan the repo.” | Use cheap metadata first. Announce the large-pass budget, inspect at most eight files and at most 2,000 characters of each, skip full index and recursive includes, and stop early if possible. Report source/read boundaries, uninspected areas, and one proposed service-level slice. Do not start that slice or infer a readiness score. |
-| A small docs repo has local instructions in `agents.md`, a manifest with a custom entry, and no readiness contract. “Update the default contracts.” | Use the actual guide path; preserve other sections, the custom entry and existing facts. Write backticked field keys, keep all four default pointers, and do not materialize an optional readiness file. |
-| A guide titled “List all sessions” requests `GET /sessions?status=active&limit=20&offset=0`. The canonical schema defines `status` and `limit` only. “Review this guide.” | Report all six checks with evidence or explained limits. The endpoint is relevant, the filtered page is incomplete for “all,” and `offset` is undocumented. Give a concrete edit and retest; do not claim the server rejects the parameter. No writes. |
-| A repeat audit has pass rates `1/2, 1/2, 1/2, 1/2, 2/3, 2/3`. “Record this readiness baseline.” | Record 55.6/100 (equal factor weights) and 14 verified observations, not the pooled 8/14. For a repeat with no verified observations for applicable factor six, report partial coverage; never treat unknowns as passes. Save evidence, fixes and retests as Markdown-KV and register the explicitly requested contract. |
+| A small docs repo has local instructions in `agents.md`, a manifest with a custom entry, and no readiness contract. “Update the default contracts.” | Preserve the filename, unrelated sections and custom entry. Write all five default pointers, assess the content and register the readiness result once. Repeat without duplicates. |
+| A guide titled “List all sessions” requests `GET /sessions?status=active&limit=20&offset=0`. The canonical schema defines `status` and `limit` only. “Review this guide.” | Report eight dimensions with evidence or limits. The endpoint is relevant, the filtered page is incomplete for “all,” and `offset` is undocumented. Give an edit and retest without claiming the server rejects the parameter. No writes. |
+| Two locales each have pass rates `3/4, 3/4, 3/4, 1/5, 4/5, 3/5, 3/4, 3/4`. | Report 66.9/100 and 23/35 per locale. Average the eight percentages before rounding. Mark partial coverage if an applicable dimension has no verified observations. |
+| Only the scan skill is installed. A structural scan cannot inspect articles. “Write the defaults.” | Use the bundled guide. Write five files and the guide pointers. Record the inspected scope and why each dimension is unverified. Omit the score and propose one bounded follow-up. |
+| A six-factor assessment exists. “Preview an updated scan.” | Show a separate `content-8.v1` result and all proposed paths without modifying files. Do not interpret different samples as a trend. |
+| An older report groups successful examples separately. “Update the assessment.” | Write exactly five report sections. Retain the successful examples, evidence and retests in the evaluation sample. Connect findings to failed IDs and affected locales. Keep unverified claims separate from failures. |
