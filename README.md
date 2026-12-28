@@ -1,6 +1,6 @@
 # Agent User Doc Preset
 
-**Preset 0.2.0** · **Readiness method `content-8.v1`** · [Changes](CHANGELOG.md)
+**Preset 0.3.0** · **Readiness method `content-8.v2`** · [Changes](CHANGELOG.md)
 
 Two portable [Agent Skills](https://agentskills.io/) help an agent work in an existing documentation repository. **Scan** to establish where to read, where to edit, and which local conventions to follow. **Maintain** to write, restructure, or review user-facing docs using those conventions.
 
@@ -59,6 +59,10 @@ Contracts use Markdown headings for records and a backticked key on each field l
 
 The eight dimensions are **discoverability, clarity and distinction, context independence, completeness, actionability, representation resilience, accuracy and consistency, and decision support**. Compare like samples within each language. A score describes the evidence collected for that sample.
 
+Clarity now includes a separate test for ambiguous statements. For example, does “Cancel active jobs” include queued jobs? The reviewer checks the surrounding documentation for a definition, records the possible actions and flags any unresolved ambiguity. This is separate from checking whether readers can distinguish two similar names. Start a new baseline for `content-8.v2`.
+
 The reader's intent comes from a link or heading already in the docs. For example, a “List all sessions” guide can select the right endpoint (**relevant**), return only one filtered page (**incomplete**), and use a parameter absent from the schema (**correctness gap**). The reviewer cites what it inspected, suggests an edit, and explains how to retest it. Frontmatter counts for what it communicates or what a local rule requires, not simply for existing.
 
 A repeatable baseline reports passed/verified observations per factor and an equal-weight mean, with missing coverage disclosed. It describes the inspected sample, not the success rate of all agents or pages. See the [audit reference](skills/maintain-user-docs/references/agent-readiness.md), [requirements](REQUIREMENTS.md), and [preset evaluation cases](evals/README.md).
+
+See the [assessment of this preset's own documentation](.agents/docs-preset/AGENT-READINESS.md) for a worked example.

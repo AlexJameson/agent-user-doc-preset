@@ -1,6 +1,6 @@
 # Documentation preset requirements
 
-Preset 0.2.0 · Assessment method `content-8.v1`
+Preset 0.3.0 · Assessment method `content-8.v2`
 
 The preset supports docs-as-code maintainers through two independently installable Agent Skills. Project facts live in editable local contracts, not in agent memory or product-specific configuration.
 
@@ -32,6 +32,8 @@ The preset supports docs-as-code maintainers through two independently installab
 
 - Limit assessment to documentation information architecture and content. Use a reader-visible promise as the intent; no user-generated evals, external scoring service, or live infrastructure audit is required.
 - Always display eight dimensions: discoverability, clarity and distinction, context independence, completeness, actionability, representation resilience, accuracy and consistency, and decision support. Both skills ship identical self-contained guidance.
+- Within clarity, test statement ambiguity separately from label matching and distinguishing similar terms. Per sampled locale, quote a consequential statement and test a boundary case in context. Record the competing actions and resolving evidence. Count one observation per decision. Mark unresolved plausible readings as a wording gap, leaving unknown product behavior unverified. Explain exclusions if context or relevant content is unavailable.
+- Start a new baseline when the method or sample changes. Round the final score once to one decimal, half up.
 - For each, report **Met**, **Gap observed**, **Unverified**, or **Not applicable**, with scope and evidence. For gaps give the edit and verification step. Separate relevance, completeness, and correctness for the same intent; do not count these judgments again in a score.
 - For a repeatable baseline, report passed/verified per factor and the unverified/inapplicable counts. Average the pass percentages of applicable, verified factors with equal weights. Mark a baseline partial if an applicable factor has no verified observations. With no verified factors, omit the score.
 - Scans write readiness with the other approved defaults. Use five Markdown-KV sections: **Assessment metadata**, **Results**, **Findings**, **Unverified claims**, and **Evaluation sample**. Include the revision, scope, representation, method and per-locale counts. Record failed IDs with fixes and retests; keep all IDs, pass conditions and supporting evidence in the sample. Compare only like samples. Standalone reviews require a separate request to persist results.

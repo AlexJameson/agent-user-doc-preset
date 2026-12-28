@@ -5,7 +5,7 @@ description: >-
   user asks to scan docs. Detects docs tooling, user-facing surfaces, style, and
   structure, assesses readiness, then writes Markdown-KV contracts and updates AGENTS.md.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Scan User Docs

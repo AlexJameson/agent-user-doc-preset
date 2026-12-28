@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.2.0 — Unreleased
+## 0.3.0 — Unreleased
+
+- `content-8.v2` tests ambiguity within individual statements under clarity and distinction. The eight weights and contract schemas are unchanged.
+- Upgrade both skill folders and start a fresh baseline. Keep earlier assessments separate; a changed sample cannot establish a trend.
+
+## 0.2.0 — Previous development version
 
 - Every scan assesses agent readiness and proposes five default files. An approved update registers missing contracts and preserves local extensions.
 - Readiness reports separate metadata, results, findings, unverified claims and the evaluation sample. Successful examples stay with their check IDs and pass conditions.

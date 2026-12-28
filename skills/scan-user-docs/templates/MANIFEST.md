@@ -1,7 +1,7 @@
 # Docs Preset Manifest
 
 `schema`: docs-preset.manifest.v1
-`preset_version`: 0.2.0
+`preset_version`: 0.3.0
 `validated_at`: unknown
 
 ## Contract: Tooling

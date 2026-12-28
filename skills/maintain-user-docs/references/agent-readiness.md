@@ -1,4 +1,4 @@
-# Agent readiness — content-8.v1
+# Agent readiness — content-8.v2
 
 Assess whether agents can find and use information in user-facing docs. Collect
 evidence read-only. Scans include the assessment in the standard contract write.
@@ -44,6 +44,22 @@ review report.
    headings and descriptions in context. Does the destination deliver what the
    label promises? Compare sibling destinations. Count the effective title and
    summary once. Check whether similar terms and example environments are distinguishable.
+   Separately test **ambiguity within a statement**. For each sampled locale,
+   select at least one consequential instruction, limit or condition. Quote it
+   and pose a concrete boundary question. Read the surrounding explanation,
+   examples and explicit references. Record the competing readings, the
+   different actions they imply and the evidence that resolves them, if any.
+   - **Met**: the wording or context establishes one answer for that task.
+   - **Gap observed**: two plausible readings still lead to different actions.
+     Name the missing qualification. A wording gap can be verified even when
+     actual product behavior is unknown; never guess which reading is true.
+   - **Unverified**: the relevant context could not be inspected. **Not
+     applicable**: the sample contains no relevant instruction or condition.
+   Use one stable ID per statement and decision. Do not award extra points
+   for each interpretation or repeat the same gap under context independence.
+   For example, “List active jobs with `state=running`” fixes the query's
+   scope. “Cancel active jobs” may still leave queued jobs in doubt. A query
+   example alone does not establish cancellation eligibility.
 3. **Context independence**: Read sections with their own headings but
    without preceding prose. Identify actual missing subjects, referents,
    conditions, or units. Do not flag length or pronouns automatically.
@@ -102,7 +118,9 @@ and counts of unverified and inapplicable observations separately. Give each
 applicable factor equal weight: average its pass percentage with those of the
 other verified factors. If an applicable factor has no verified observations,
 label the result partial; with no verified factors, give no score. Compare only
-like samples. The percentage describes this sample, not the whole repository.
+like samples. Start a separate baseline when the method or sample changes.
+Round only the final score to one decimal, half up. The percentage describes
+this sample, not the whole repository.
 
 Use these five sections in `.agents/docs-preset/AGENT-READINESS.md`:
 
